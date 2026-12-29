@@ -1,5 +1,11 @@
 # AsyncEval — Can LLMs predict what asyncio actually does?
 
+> **Resumo (PT-BR):** benchmark que avalia se modelos de linguagem conseguem prever a saída exata de 8 programas pequenos e determinísticos de concorrência em Python 3.12 (asyncio, threads e contextvars). A correção é automática, por código, comparando a resposta com a saída obtida ao executar o programa de verdade. Resultados e análise honesta das falhas estão em `SUMMARY.md` e `FAILURES.md`.
+
+## Autor
+
+Projeto autoral de [Jayme Santos](https://github.com/jaime2003santos25-hash), desenvolvido para um hackathon da Micro1.
+
 **What it tests.** Whether an LLM can predict the *exact* stdout of small, deterministic Python 3.12 concurrency programs (asyncio, threads, contextvars). Each task hinges on one real scheduling, cancellation or context rule that is easy to get wrong by intuition. The correct answer is obtained by actually running the program, so every task has exactly one verifiable answer.
 
 **Who relies on this, and what a failure costs.** Backend and infrastructure engineers increasingly use LLMs to review and debug async code: timeout and cancellation handling, lock fairness, request-scoped context, resource cleanup on shutdown. A model that mis-predicts these behaviours will approve code that ignores timeouts, leaks data between requests, or hangs or loses cleanup at shutdown. These bugs are hard to reproduce in production, which is why a wrong "this looks fine" from an assistant is costly.
